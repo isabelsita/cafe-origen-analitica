@@ -93,4 +93,79 @@ console.log("Venta mayor:", ventaMayor(sinVentas));
 console.log("Ticket promedio:", ticketPromedio(sinVentas));
 console.log("Medellín:", ventasPorCiudad(sinVentas, "Medellín"));
 
+function totalVendidoM(ventas) {
+    return ventas.reduce((total,venta) =>{
+        return total + valorVenta(venta);
+    }, 0); 
+}
 
+function totalUnidadesM(ventas) {
+    return ventas.reduce((total, venta) => {
+        return total + venta.cantidad;
+    }, 0);
+}
+
+function ventasPorCiudadM(ventas, ciudad) {
+    return ventas
+        .filter(venta => normalizar(venta.ciudad) === normalizar(ciudad))
+        .reduce((total, venta) => total + valorVenta(venta), 0);
+}
+function totalPorCiudad(ventas) {
+    const totales = ventas.reduce((acumulado, venta) =>{
+        const ciudad = normalizar(venta.ciudad);
+        const total = valorVenta(venta);
+
+        acumulado[ciudad] = (acumulado[ciudad] || 0) + total;
+
+        return acumulado;
+    }, {});
+
+    return Object.entries(totales).map(([ciudad, total]) =>({
+        ciudad,
+        total
+    }));
+}
+
+function unidadesPorProducto(ventas) {
+    return ventas.reduce((acumulado, venta) => {
+        const producto = venta.producto;
+
+        acumulado[producto] = (acumulado[producto] || 0) + venta.cantidad;
+
+        return acumulado;
+    }, {});
+}
+
+function topProductosPorValor(ventas, k) {
+    const totales = ventas.reduce((acumulado, venta) => {
+        const producto = venta.producto;
+        const total = valorVenta(venta);
+
+        acumulado[producto] = (acumulado[producto] || 0) + total;
+
+        return acumulado;
+    }, {});
+
+    const productos = Object.entries(totales);
+
+    const ordenados = [...productos].sort((a, b) => b[1] - a[1]);
+
+    return ordenados.slice(0, k);
+}
+
+
+
+module.exports = {
+    valorVenta,
+    totalVendido,
+    totalUnidades,
+    ventaMayor,
+    ticketPromedio,
+    ventasPorCiudad,
+    totalVendidoM,
+    totalUnidadesM,
+    ventasPorCiudadM,
+    totalPorCiudad,
+    unidadesPorProducto,
+    topProductosPorValor
+};

@@ -54,3 +54,57 @@ Probamos las funciones con el arreglo completo de 12 ventas, con una sola venta 
 ### Conclusión
 
 En este reto aprendí a recorrer arreglos con ciclos for...of y a utilizar acumuladores para sumar valores, también aprendí a combinar funciones y condicionales para obtener información de las ventas sin tener que revisar cada dato manualmente
+
+## MiniReto 3 - Del ciclo al metodo 
+
+**Problema:** al utilizar reduce para calcular el promedio aparecía NaN
+
+**Hipótesis:** el error ocurre porque no se indicó un valor inicial y reduce toma el primer objeto como acumulador
+
+**Prueba:** utilizamos console.log para mostrar el acumulador y encontramos que se estaba convirtiendo en un texto que comenzaba con [object Object]
+
+**Solución:** agregar 0 como valor inicial para que reduce pueda sumar los valores correctamente
+### Funciones con métodos de arreglo
+
+En esta parte reemplazamos algunos ciclos por métodos de arreglo para comparar las dos formas de resolver los mismos problemas.
+
+| Función | ¿Qué recorro? | ¿Qué filtro? | ¿Qué transformo? | ¿Qué acumulo? | ¿Cómo agrupo? |
+|---|---|---|---|---|---|
+| totalVendidoM | Recorro todas las ventas | No filtro | Calculo el valor de cada venta | Acumulo el valor total vendido | No agrupo |
+| totalUnidadesM | Recorro todas las ventas | No filtro | No necesito transformar | Acumulo la cantidad de unidades | No agrupo |
+| ventasPorCiudadM | Recorro las ventas | Filtro las ventas de la ciudad indicada | Normalizo el nombre de la ciudad | Acumulo el valor de las ventas filtradas | Agrupo por la ciudad consultada |
+| totalPorCiudad | Recorro todas las ventas | No filtro | Normalizo el nombre de la ciudad | Acumulo el valor vendido | Agrupo usando un objeto como diccionario |
+| unidadesPorProducto | Recorro todas las ventas | No filtro | Tomo el nombre del producto | Acumulo las unidades | Agrupo usando un objeto como diccionario |
+| topProductosPorValor | Recorro todas las ventas | No filtro | Transformo el objeto en entradas y ordeno los productos | Acumulo el valor generado por cada producto | Agrupo por producto y después ordeno |
+
+### Decisiones técnicas
+
+Para `ventasPorCiudadM` utilizamos `filter` para quedarnos solamente con las ventas de la ciudad y `reduce` para sumar su valor.
+
+Para `totalPorCiudad` utilizamos un objeto como diccionario para guardar el total de cada ciudad. También utilizamos `Object.entries` y `map` para transformar el resultado en un arreglo.
+
+Para `unidadesPorProducto` utilizamos `reduce` con un objeto como valor inicial para agrupar los productos y sumar sus unidades.
+
+Para `topProductosPorValor` primero agrupamos las ventas por producto, después utilizamos `Object.entries` para obtener un arreglo, `...` para copiarlo antes de ordenar, `sort` con una función de comparación para ordenar de mayor a menor y finalmente `slice` para obtener solamente los primeros `k` productos.
+
+### Verificación
+
+Se compararon las funciones realizadas con ciclos y sus versiones con métodos de arreglo utilizando los mismos datos.
+
+Los resultados fueron:
+
+- Total vendido: **OK**
+- Total de unidades: **OK**
+- Ventas por ciudad: **OK**
+
+También se probaron las funciones de agrupación y el top de productos.
+
+El resultado del top 3 fue:
+
+1. Prensa francesa — $285.000
+2. Origen Huila 500 g — $252.000
+3. Origen Antioquia 500 g — $220.000
+
+### Conclusión
+
+En este reto aprendí a utilizar métodos de arreglo como `reduce`, `filter`, `map` y `sort` para analizar los datos de las ventas. También aprendí a utilizar objetos como diccionarios para agrupar información y a copiar arreglos con el operador `...` antes de ordenarlos para no modificar el arreglo original.
